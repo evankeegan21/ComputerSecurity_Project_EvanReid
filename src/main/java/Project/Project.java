@@ -185,7 +185,18 @@ public class Project {
         //convurting de key bytes back into AES
         SecretKey secretkey = new SecretKeySpec(keyBytes , "AES");
         
+        //AES CIPHER INSTANCE 
+        Cipher cipher = Cipher.getInstance("AES");
         
+        
+        cipher.init(Cipher.DECRYPT_MODE ,secretkey);
+        
+        
+        //start decryption
+        byte [] decryptedBytes = cipher.doFinal(decodedBytes);
+        
+        //converting decrytped bytes into string of text
+        String decryptedText = new String(decryptedBytes);
        
     }
     
