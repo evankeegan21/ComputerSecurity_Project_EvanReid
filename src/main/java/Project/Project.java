@@ -103,7 +103,7 @@ public class Project {
     }
     
     
-    public static void encryptFile(String fileName) throws IOException, Exception
+    public static void encryptFile(String fileName) throws Exception
     {
         File inputFile = new File(fileName);
         Scanner input = new Scanner(inputFile);
@@ -159,7 +159,7 @@ public class Project {
     
     
     
-    public static String decryptFile(String fileName , String key ) throws IOException
+    public static void decryptFile(String fileName , String key ) throws Exception
     {
         File inputFile = new File(fileName);
         Scanner input = new Scanner(inputFile);
@@ -174,7 +174,14 @@ public class Project {
             
         }
         input.close();
-        return fileName;
+        
+        //decoding the encrypted text back into bytes
+        byte[] decodedBytes = Base64.getDecoder().decode(text);
+        
+        //decoding key into bytes
+        byte[] keyBytes = Base64.getDecoder().decode(key);
+        
+       
     }
     
     public static SecretKey generateRandomKey(int n) throws NoSuchAlgorithmException
