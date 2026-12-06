@@ -23,13 +23,13 @@ public class Project {
     public static void main(String[] args)
     {
      
-     
+     Scanner keyboard = new Scanner(System.in);   
      while(true) 
      {
 
       try 
       {
-        Scanner keyboard = new Scanner(System.in);   
+        
         int choice = 0;
         
         System.out.println("-------MENU--------");
@@ -85,6 +85,7 @@ public class Project {
         catch(InputMismatchException e)
         {
             System.out.println("Please enter A Valid Menu Number Option !");
+            keyboard.nextLine();
         }
         
         catch (IOException e)
