@@ -5,12 +5,14 @@
 package Project;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
@@ -34,10 +36,11 @@ public class Project {
         int choice = 0;
         
         System.out.println("-------MENU--------");
+        System.out.println();
         System.out.println("1. Encrypt a file ");
-        
+        System.out.println();
         System.out.println("2. Decrypt a file ");
-      
+        System.out.println();
         System.out.println("3. Exit");
        
         
@@ -58,7 +61,7 @@ public class Project {
             System.out.println("Enter File Name : ");
             String fileName = keyboard.nextLine();
             
-            
+            System.out.println();
             
             System.out.println("Enter Key To Decrypt File : ");
             String key = keyboard.nextLine();
@@ -89,14 +92,27 @@ public class Project {
             keyboard.nextLine();
         }
         
+         catch(FileNotFoundException e)
+        {
+          System.out.println("File Not Found Please Double Check File Name Is Correct !");  
+        }
+        
         catch (IOException e)
         {
             System.out.println("Error Occured When Reading Or Writing The File !");
         }
       
+        catch(BadPaddingException e)
+        {
+            System.out.println("This Key Does Not Work For The File You Want To Decrypt !");
+            System.out.println();
+            System.out.println("Use The Key Provided To You When Encrypting !");
+        }
+      
+      
         catch(Exception e)
         {
-            System.out.println("There Is An Error In Encryption !");
+            System.out.println("Error Occured Please Try Again !");
         }
       
          }
@@ -151,9 +167,11 @@ public class Project {
       
         //showing were file was saved
         System.out.println("File has been encrypted and saved in the file : 'encrypted.txt' ");
+        System.out.println();
         
         //printing key to user and warning them to write it down
         System.out.println("The Key As Text Is : "+keyAsText);
+        System.out.println();
         System.out.println("Make Sure To Write This Key Down!!!");
     
     }
@@ -205,9 +223,11 @@ public class Project {
       
         //showing were file was saved
         System.out.println("File has been decrypted and saved in the file : 'decrypted.txt' ");
+        System.out.println();
         
         //printing the decrypted text 
         System.out.println("The Decrypted Text Is : "+decryptedText);
+        System.out.println();
         
        
     }
