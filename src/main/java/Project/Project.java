@@ -14,6 +14,7 @@ import java.util.Scanner;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
 
 /**
  *
@@ -180,6 +181,10 @@ public class Project {
         
         //decoding key into bytes
         byte[] keyBytes = Base64.getDecoder().decode(key);
+        
+        //convurting de key bytes back into AES
+        SecretKey secretkey = new SecretKeySpec(keyBytes , "AES");
+        
         
        
     }
