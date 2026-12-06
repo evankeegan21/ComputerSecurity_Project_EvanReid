@@ -165,7 +165,7 @@ public class Project {
         myWriter.write(encryptedText);
         myWriter.close();
       
-        //showing were file was saved
+        //showing where file was saved
         System.out.println("File has been encrypted and saved in the file : 'encrypted.txt' ");
         System.out.println();
         
@@ -213,7 +213,7 @@ public class Project {
         //start decryption
         byte [] decryptedBytes = cipher.doFinal(decodedBytes);
         
-        //converting decrytped bytes into string of text
+        //converting decrypted bytes into string of text
         String decryptedText = new String(decryptedBytes);
         
         //saving decrypted text to new file called decrypted.txt
@@ -221,7 +221,7 @@ public class Project {
         myWriter.write(decryptedText);
         myWriter.close();
       
-        //showing were file was saved
+        //showing where file was saved
         System.out.println("File has been decrypted and saved in the file : 'decrypted.txt' ");
         System.out.println();
         
@@ -234,9 +234,16 @@ public class Project {
     
     public static SecretKey generateRandomKey(int n) throws NoSuchAlgorithmException
     {
+       //key generator that generates aes keys
         KeyGenerator keyGenerator = KeyGenerator.getInstance("AES");
+        
+        //key size of n bits
         keyGenerator.init(n);
+        
+        //generate a random key
         SecretKey key = keyGenerator.generateKey();
+        
+        
         return key;
     }
     
