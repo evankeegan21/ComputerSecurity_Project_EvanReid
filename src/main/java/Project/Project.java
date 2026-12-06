@@ -164,15 +164,16 @@ public class Project {
         File inputFile = new File(fileName);
         Scanner input = new Scanner(inputFile);
         
+        String text = "";
         while(input.hasNextLine())
         {
             
             String beforeDecrypting = input.nextLine();
             System.out.println("Text Before Decrypting : "+beforeDecrypting);
-            
-            
+            text += beforeDecrypting;
             
         }
+        input.close();
         return fileName;
     }
     
