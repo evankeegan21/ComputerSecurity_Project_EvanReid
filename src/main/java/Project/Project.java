@@ -197,6 +197,18 @@ public class Project {
         
         //converting decrytped bytes into string of text
         String decryptedText = new String(decryptedBytes);
+        
+        //saving decrypted text to new file called decrypted.txt
+        FileWriter myWriter = new FileWriter("decrypted.txt");
+        myWriter.write(decryptedText);
+        myWriter.close();
+      
+        //showing were file was saved
+        System.out.println("File has been decrypted and saved in the file : 'decrypted.txt' ");
+        
+        //printing the decrypted text 
+        System.out.println("The Decrypted Text Is : "+decryptedText);
+        
        
     }
     
