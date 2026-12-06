@@ -5,9 +5,15 @@
 package Project;
 
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
 
 /**
  *
@@ -17,12 +23,13 @@ public class Project {
     public static void main(String[] args)
     {
      
+     
      while(true) 
      {
 
       try 
       {
-        Scanner keyboard = new Scanner(System.in);
+        Scanner keyboard = new Scanner(System.in);   
         int choice = 0;
         
         System.out.println("-------MENU--------");
@@ -40,7 +47,7 @@ public class Project {
         if(choice == 1)
         {
             System.out.println("Enter File Name : ");
-            String fileName = keyboard.next();
+            String fileName = keyboard.nextLine();
 
             encryptFile(fileName);
         }
@@ -55,8 +62,12 @@ public class Project {
             System.out.println("Enter Key To Decrypt File : ");
             String key = keyboard.nextLine();
             
-            decryptFile(fileName , key);
+            if(isKeyValid(key))
+            {
+                decryptFile(fileName , key);
+            }
         }
+            
         
         else if(choice == 3)
         {
@@ -73,37 +84,80 @@ public class Project {
       
         catch(InputMismatchException e)
         {
-            System.out.println("Please enter A Valid Menu Number Option ");
+            System.out.println("Please enter A Valid Menu Number Option !");
         }
         
         catch (IOException e)
         {
-            System.out.println("An error Occurred");
+            System.out.println("Error Occured When Reading Or Writing The File !");
         }
       
+        catch(Exception e)
+        {
+            System.out.println("There Is An Error In Encryption !");
+        }
       
          }
          
     }
     
     
-    public static String encryptFile(String fileName) throws IOException
+    public static void encryptFile(String fileName) throws IOException, Exception
     {
         File inputFile = new File(fileName);
         Scanner input = new Scanner(inputFile);
         
+        //reading file to show user the text before encrypting
+        String text = "";
         while(input.hasNextLine())
-        {
-            
+        { 
             String beforeEncrypting = input.nextLine();
             System.out.println("Text Before Encrypting : "+beforeEncrypting);
-            
-            
+            text += beforeEncrypting + "\n";
         }
+        input.close();
+        
+        //creating secret key
+        SecretKey secretkey = generateRandomKey(128);
+        
+        //converting key to text to print to user
+        String keyAsText = Base64.getEncoder().encodeToString(secretkey.getEncoded());
+    
+  
+        //converting text to bytes for encryption
+        byte[] fileBytes = text.getBytes();
+        
+        //AES CIPHER INSTANCE 
+        Cipher cipher = Cipher.getInstance("AES");
         
         
-        return fileName;
+        cipher.init(Cipher.ENCRYPT_MODE ,secretkey);
+        
+        
+        //start encryption
+        byte [] encryptedBytes = cipher.doFinal(fileBytes);
+       
+        
+        //encode this encryption data in base64 format for better readability 
+        String encryptedText = Base64.getEncoder().encodeToString(encryptedBytes);
+  
+       
+        //saving encrypted text to new file called encrypted.txt
+        FileWriter myWriter = new FileWriter("encrypted.txt");
+        myWriter.write(encryptedText);
+        myWriter.close();
+      
+        //showing were file was saved
+        System.out.println("File has been encrypted and saved in the file : 'encrypted.txt' ");
+        
+        //printing key to user and warning them to write it down
+        System.out.println("The Key As Text Is : "+keyAsText);
+        System.out.println("Make Sure To Write This Key Down!!!");
+    
     }
+    
+    
+    
     public static String decryptFile(String fileName , String key ) throws IOException
     {
         File inputFile = new File(fileName);
@@ -120,4 +174,48 @@ public class Project {
         }
         return fileName;
     }
+    
+    public static SecretKey generateRandomKey(int n) throws NoSuchAlgorithmException
+    {
+        KeyGenerator keyGenerator = KeyGenerator.getInstance("AES");
+        keyGenerator.init(n);
+        SecretKey key = keyGenerator.generateKey();
+        return key;
+    }
+    
+    public static boolean isKeyValid(String key)
+    {
+        boolean keyValid = true;
+        if(key.isBlank())
+        {
+            System.out.println("Key Is Blank ! ");
+            return keyValid = false;
+        }
+        
+        if(key.length() != 24)
+        {
+            System.out.println("Key Length Is Not 24 , Key Is Invalid !");
+            return  keyValid = false;
+        }
+        
+        try
+        {
+           byte[] decodedBytes = Base64.getDecoder().decode(key); 
+           if(decodedBytes.length  != 16)
+           {
+             System.out.println("Bytes are not length 16 meaning it is not a valid key !");
+              return keyValid = false;
+           }
+        }
+        
+        catch(IllegalArgumentException e)
+        {
+            System.out.println("Invalid Key Format : Please Copy The Exact Key And Format Shown To You !");
+            return keyValid = false;
+        }
+        
+        return keyValid;
+        
+    }
+    
 }
